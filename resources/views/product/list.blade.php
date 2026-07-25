@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/product-list.css') }}">
+@endpush
+
 @section('content')
 
 <div class="container py-5">

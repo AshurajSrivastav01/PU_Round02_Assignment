@@ -1,6 +1,10 @@
 @extends('layouts.app')
-@section('content')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/cart.css') }}">
+@endpush
+
+@section('content')
 <div class="container py-5">
     <h2 class="mb-4">
         <i class="bi bi-cart3"></i> Shopping Cart

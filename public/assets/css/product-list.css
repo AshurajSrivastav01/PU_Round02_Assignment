@@ -1,0 +1,27 @@
+/* Product List Page */
+.product-card{
+    transition:.3s;
+    border:none;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.product-img{
+    height:220px;
+    object-fit:cover;
+}
+
+.price{
+    color:#198754;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.rating{
+    color:#ffc107;
+}
