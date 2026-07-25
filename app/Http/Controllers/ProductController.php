@@ -15,9 +15,11 @@ class ProductController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        // Get the total number of items in cart item table
+        // Get the count of the item where user id is 1
         $cartItemCount = 0;
-        $count  = CartItem::count();
+        $cart = Cart::where('user_id', 1)->first();
+
+        $count = $cart ? $cart->items()->count() : 0;
         $cartItemCount = $count;
 
         $cart = Cart::with('items')
