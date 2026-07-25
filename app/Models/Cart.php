@@ -22,4 +22,9 @@ class Cart extends Model
     {
         return $this->hasMany(CartItem::class);
     }
+
+    public function hasProduct(int $productId): bool
+    {
+        return $this->items()->where('product_id', $productId)->exists();
+    }
 }

@@ -28,29 +28,48 @@
                         </thead>
 
                         <tbody>
+                            @forelse($cartItems as $item)
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center">
-                                        <img src="https://picsum.photos/100?3" class="product-img me-3">
+                                        <img src="{{ asset($item->product->image) }}" class="product-img me-3">
                                         <div>
-                                            <h6 class="mb-1">Bluetooth Speaker</h6>
-                                            <small class="text-muted">
-                                                SKU: BS555
-                                            </small>
+                                            <h6 class="mb-1">{{ $item->product->name }}</h6>
                                         </div>
                                     </div>
                                 </td>
-                                <td>$75</td>
+                                <td>${{ number_format($item->product->price, 2) }}</td>
                                 <td>
-                                    <input type="number" class="form-control qty-input" value="1" min="1">
+                                    <div class="d-flex align-items-center">
+                                        <form action="{{ route('cart.decrease', $item) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button class="btn btn-outline-secondary btn-sm">-</button>
+                                        </form>
+
+                                        <span class="mx-3">{{ $item->quantity }}</span>
+
+                                        <form action="{{ route('cart.increase', $item) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button class="btn btn-outline-secondary btn-sm">+</button>
+                                        </form>
+                                    </div>
                                 </td>
-                                <td>$75</td>
+                                <td>${{ number_format($item->product->price * $item->quantity, 2) }}</td>
                                 <td>
                                     <button class="btn btn-outline-danger btn-sm">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </td>
                             </tr>
+                            @empty
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    <p class="mb-0">Your cart is empty.</p>
+                                </td>
+                            </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -70,28 +89,28 @@
 
                     <div class="d-flex justify-content-between mb-2">
                         <span>Subtotal</span>
-                        <strong>$373</strong>
+                        <strong>₹{{ number_format($finalAmount, 2) }}</strong>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2">
                         <span>Shipping</span>
-                        <strong>$10</strong>
+                        <strong>₹0</strong>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2">
                         <span>Discount</span>
-                        <strong class="text-success">-$20</strong>
+                        <strong class="text-success">-₹0</strong>
                     </div>
 
                     <hr>
 
                     <div class="d-flex justify-content-between mb-4">
                         <h5>Total</h5>
-                        <h5>$363</h5>
+                        <h5>₹{{ number_format($finalAmount, 2) }}</h5>
                     </div>
 
-                    <button class="btn btn-primary w-100 mb-2"><i class="bi bi-credit-card"></i>Proceed to Checkout</button>
-                    <a href="#" class="btn btn-outline-secondary w-100">Continue Shopping</a>
+                    <button class="btn btn-primary w-100 mb-2" onClick="alert('This is the end of my assignment. I hope you like my work. Thank you for giving me the opportunity to show my skills through this assignment.')"><i class="bi bi-credit-card"></i>Proceed to Checkout</button>
+                    <a href="{{ url('/') }}" class="btn btn-outline-secondary w-100">Continue Shopping</a>
                 </div>
             </div>
         </div>
